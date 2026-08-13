@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HH Goa 2026 — Builder Pass Studio</title>
+<meta name="description" content="Generate your HH Goa 2026 Builder Boarding Pass. Solo or squad. Download or share to X with #FrameInGoa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#056839;
+    --green-deep:#033D22;
+    --cream:#F3EFE4;
+    --cream-2:#EAE3D2;
+    --ink:#0B1F14;
+    --gold:#C99A3D;
+    --rust:#B5482B;
+    --line: rgba(11,31,20,0.14);
+    --shadow: 0 30px 60px -30px rgba(3,61,34,0.35);
+    --radius-lg: 32px;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-mono:'Space Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 1.5px 1.5px, rgba(5,104,57,0.16) 1.5px, transparent 0) 0 0/26px 26px,
+      var(--cream);
+    color:var(--ink);
+    font-family:var(--font-display);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;}
+  ::selection{background:var(--gold);color:var(--ink);}
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,239,228,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1160px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+  }
+  .brand{
+    font-weight:800;font-size:18px;letter-spacing:0.02em;text-decoration:none;
+    display:flex;align-items:center;gap:6px;
+  }
+  .brand span{color:var(--gold);}
+  .brand em{font-style:normal;color:var(--green);}
+  .topbar nav{display:flex;align-items:center;gap:18px;font-family:var(--font-mono);font-size:13px;}
+  .topbar nav a{text-decoration:none;}
+  .topbar nav a.ext{opacity:0.75;}
+  .btn-ghost{
+    border:1.5px solid var(--ink);border-radius:999px;
+    padding:9px 18px;font-weight:700;text-decoration:none;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+    display:inline-block;
+  }
+  .btn-ghost:hover{background:var(--ink);color:var(--cream);transform:translateY(-1px);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:900px;margin:0 auto;
+    padding:88px 28px 56px;
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);font-size:13px;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--green);
+    margin:0 0 22px;
+  }
+  .eyebrow::before{content:'✦ ';}
+  h1{
+    font-size:clamp(40px,7vw,74px);
+    line-height:1.04;font-weight:800;margin:0 0 26px;letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic;font-weight:600;color:var(--green);}
+  .lede{
+    font-size:18px;line-height:1.6;color:rgba(11,31,20,0.72);
+    max-width:600px;margin:0 auto 34px;
+  }
+  .hero-cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:48px;}
+  .btn-primary{
+    background:var(--green);color:var(--cream);
+    padding:16px 34px;border-radius:999px;border:none;
+    font-weight:700;font-size:17px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+    box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px) scale(1.02);}
+  .hint{font-family:var(--font-mono);font-size:12.5px;color:rgba(11,31,20,0.5);}
+
+  .feature-strip{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;
+    text-align:left;max-width:640px;margin:0 auto;
+  }
+  .feature-strip li{
+    font-size:14.5px;color:rgba(11,31,20,0.78);line-height:1.4;
+    padding-left:22px;position:relative;
+  }
+  .feature-strip li::before{content:'✦';position:absolute;left:0;color:var(--gold);}
+
+  /* ---------- showcase ---------- */
+  .showcase{padding:20px 0 46px;overflow:hidden;}
+  .showcase-track{
+    display:flex;gap:20px;padding:6px 28px;
+    overflow-x:auto;scroll-snap-type:x proximity;
+  }
+  .mini-pass{
+    flex:0 0 190px;scroll-snap-align:start;
+    background:var(--ink);color:var(--cream);
+    border-radius:20px;overflow:hidden;
+    box-shadow:0 18px 34px -18px rgba(11,31,20,0.5);
+    border:1px solid rgba(243,239,228,0.08);
+  }
+  .mini-pass-head{
+    background:var(--green);padding:10px 14px;
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.12em;
+    display:flex;justify-content:space-between;color:rgba(243,239,228,0.85);
+  }
+  .mini-avatar{
+    height:150px;margin:16px 16px 0;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);font-weight:800;font-size:34px;color:var(--ink);
+  }
+  .mini-name{padding:14px 16px 2px;font-weight:700;font-size:15px;letter-spacing:0.01em;}
+  .mini-route{
+    padding:2px 16px 16px;font-family:var(--font-mono);font-size:11px;color:rgba(243,239,228,0.65);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .mini-tag{
+    margin:0 16px 16px;padding:6px 10px;border-radius:999px;
+    background:rgba(243,239,228,0.1);font-family:var(--font-mono);
+    font-size:10.5px;display:inline-block;color:var(--gold);
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    background:var(--ink);color:var(--cream);
+    overflow:hidden;white-space:nowrap;padding:13px 0;
+    border-top:1px solid rgba(243,239,228,0.1);
+    border-bottom:1px solid rgba(243,239,228,0.1);
+  }
+  .marquee-track{
+    display:inline-block;padding-left:100%;
+    font-family:var(--font-mono);font-size:13px;letter-spacing:0.06em;
+    animation:scroll-left 26s linear infinite;
+  }
+  @keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+
+  /* ---------- studio ---------- */
+  .studio{max-width:1160px;margin:0 auto;padding:80px 28px 100px;}
+  .section-eyebrow{
+    font-family:var(--font-mono);font-size:13px;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--green);margin:0 0 14px;text-align:center;
+  }
+  .studio h2{
+    font-size:clamp(28px,4vw,42px);text-align:center;margin:0 0 14px;font-weight:800;
+  }
+  .section-lede{
+    text-align:center;color:rgba(11,31,20,0.65);max-width:520px;margin:0 auto 52px;font-size:15.5px;
+  }
+  .studio-grid{
+    display:grid;grid-template-columns:420px 1fr;gap:44px;align-items:start;
+  }
+  .preview-pane{position:sticky;top:96px;}
+  .preview-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;
+    background:var(--ink);color:var(--cream);padding:8px 14px;border-radius:999px;
+    margin-bottom:16px;
+  }
+  .preview-badge .dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,0.25);}
+  .canvas-wrap{
+    border-radius:26px;overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--line);background:var(--cream-2);
+    max-width:320px;margin:0 auto;
+  }
+  #pass-canvas{width:100%;height:auto;display:block;}
+
+  .controls-pane{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);
+    padding:34px;
+  }
+  .control-block{padding-bottom:28px;margin-bottom:28px;border-bottom:1px dashed var(--line);}
+  .control-block:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .control-block h3{
+    font-size:14px;text-transform:uppercase;letter-spacing:0.1em;margin:0 0 18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .control-block h3 span{
+    width:24px;height:24px;border-radius:50%;background:var(--green);color:var(--cream);
+    font-family:var(--font-mono);font-size:11px;display:flex;align-items:center;justify-content:center;
+  }
+
+  .mode-toggle{display:flex;gap:8px;margin-bottom:18px;}
+  .mode-toggle button{
+    flex:1;padding:11px 10px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--cream);font-weight:700;font-size:14px;transition:all .15s ease;
+  }
+  .mode-toggle button.active{background:var(--green);border-color:var(--green);color:var(--cream);}
+
+  .upload-zone{
+    border:1.5px dashed var(--line);border-radius:16px;padding:26px;text-align:center;
+    background:var(--cream);cursor:pointer;transition:border-color .15s ease, background .15s ease;
+    position:relative;
+  }
+  .upload-zone.drag{border-color:var(--green);background:#EAF3EC;}
+  .upload-zone input[type=file]{display:none;}
+  .upload-icon{
+    width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:19px;
+  }
+  .upload-label{font-weight:700;font-size:14.5px;margin-bottom:4px;}
+  .upload-sub{font-family:var(--font-mono);font-size:11.5px;color:rgba(11,31,20,0.5);}
+  .upload-zone.has-photo{padding:14px;display:flex;align-items:center;gap:14px;text-align:left;}
+  .upload-thumb{
+    width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0;
+    border:2px solid var(--gold);
+  }
+  .upload-meta{flex:1;min-width:0;}
+  .upload-meta .ok{font-size:13.5px;font-weight:700;color:var(--green);}
+  .upload-actions{display:flex;gap:10px;margin-top:4px;}
+  .upload-actions button{
+    background:none;border:none;font-family:var(--font-mono);font-size:11.5px;
+    text-decoration:underline;color:var(--ink);padding:0;
+  }
+  .zoom-row{margin-top:14px;display:flex;align-items:center;gap:10px;}
+  .zoom-row label{font-family:var(--font-mono);font-size:11px;color:rgba(11,31,20,0.55);flex-shrink:0;}
+  .zoom-row input[type=range]{flex:1;accent-color:var(--green);}
+
+  .squad-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .squad-slot{
+    border:1.5px dashed var(--line);border-radius:14px;padding:14px 10px;text-align:center;
+    background:var(--cream);cursor:pointer;position:relative;
+  }
+  .squad-slot input[type=file]{display:none;}
+  .squad-slot .sq-avatar{
+    width:52px;height:52px;border-radius:50%;object-fit:cover;margin:0 auto 8px;
+    border:2px solid var(--gold);background:rgba(11,31,20,0.06);
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+  }
+  .squad-slot .sq-label{font-family:var(--font-mono);font-size:10.5px;color:rgba(11,31,20,0.55);}
+  .squad-slot.filled{border-style:solid;border-color:var(--gold);background:#fff;}
+  .squad-slot .sq-remove{
+    position:absolute;top:6px;right:6px;background:var(--ink);color:var(--cream);
+    border:none;width:18px;height:18px;border-radius:50%;font-size:11px;line-height:1;display:none;
+  }
+  .squad-slot.filled .sq-remove{display:block;}
+
+  .field{margin-bottom:18px;}
+  .field:last-child{margin-bottom:0;}
+  .field-label{
+    display:flex;justify-content:space-between;font-family:var(--font-mono);
+    font-size:11.5px;color:rgba(11,31,20,0.6);margin-bottom:7px;letter-spacing:0.03em;
+  }
+  .field input[type=text],.field select,.field textarea{
+    width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);
+    font-family:var(--font-display);font-size:15px;background:var(--cream);color:var(--ink);
+    transition:border-color .15s ease;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--green);
+  }
+  .field-hint{font-family:var(--font-mono);font-size:10.5px;color:rgba(11,31,20,0.45);margin-top:6px;}
+
+  .actions{display:flex;flex-direction:column;gap:12px;margin-top:30px;}
+  .btn-download,.btn-share{
+    border:none;border-radius:14px;padding:16px;font-weight:700;font-size:15px;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    transition:transform .15s ease;
+  }
+  .btn-download{background:var(--green);color:var(--cream);}
+  .btn-share{background:var(--ink);color:var(--cream);}
+  .btn-download:hover,.btn-share:hover{transform:translateY(-2px);}
+  .btn-download:active,.btn-share:active{transform:translateY(0);}
+
+  /* ---------- footer ---------- */
+  footer{padding:44px 28px 60px;text-align:center;}
+  .footer-row{
+    max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;
+    align-items:center;flex-wrap:wrap;gap:14px;font-family:var(--font-mono);font-size:13px;
+    padding-top:30px;
+  }
+  .footer-row a{text-decoration:none;}
+  .footer-tag{color:rgba(11,31,20,0.5);letter-spacing:0.08em;text-transform:uppercase;font-size:11px;}
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:var(--cream);padding:14px 22px;border-radius:999px;
+    font-family:var(--font-mono);font-size:13px;opacity:0;pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;z-index:100;box-shadow:var(--shadow);
+    white-space:nowrap;
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:920px){
+    .studio-grid{grid-template-columns:1fr;}
+    .preview-pane{position:static;}
+    .canvas-wrap{max-width:280px;}
+    .feature-strip{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">HH<span>/</span>GOA <em>2026</em></a>
+    <nav>
+      <a class="ext" href="https://hhgoa.com" target="_blank" rel="noopener">hhgoa.com ↗</a>
+      <a class="btn-ghost" href="https://hacker-house-goa-2026.devfolio.co/" target="_blank" rel="noopener">Apply now</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <p class="eyebrow">Goa, India · 28–31 Oct 2026</p>
+    <h1>Your frame.<br>Your pass.<br><em>Your Goa story.</em></h1>
+    <p class="lede">Upload a photo, fill in your details, and generate a Hacker House Goa 2026 boarding pass — right in your browser. Bring your whole squad into one frame, then post it with #FrameInGoa.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#studio">Make yours →</a>
+      <span class="hint">no login · nothing leaves your device · ~20 seconds</span>
+    </div>
+    <ul class="feature-strip">
+      <li>Instantly recognizable HH Goa 2026 identity</li>
+      <li>1-click download + 1-click share to X</li>
+      <li>Works on any photo — no manual cropping</li>
+      <li>Personalized name, stack &amp; a generated builder class</li>
+      <li>Seconds from upload to shareable output</li>
+      <li>Use #FrameInGoa to get featured in the Radar</li>
+    </ul>
+  </section>
+
+  <section class="showcase" aria-label="Example boarding passes">
+    <div class="showcase-track" id="showcase-track"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">GOA, INDIA ✦ 28–31 OCT 2026 ✦ 247 SEATS ✦ #FrameInGoa ✦ LESS NOISE. MORE SIGNAL. ✦ GOA, INDIA ✦ 28–31 OCT 2026 ✦ 247 SEATS ✦ #FrameInGoa ✦ LESS NOISE. MORE SIGNAL. ✦</div>
+  </div>
+
+  <section class="studio" id="studio">
+    <p class="section-eyebrow">The studio</p>
+    <h2>Upload a photo. Take the frame. Post it.</h2>
+    <p class="section-lede">JPG, PNG or WebP — everything is drawn right here in your browser and never sent anywhere.</p>
+
+    <div class="studio-grid">
+      <div class="preview-pane">
+        <div class="preview-badge"><span class="dot"></span> Live preview · 1080 × 1920</div>
+        <div class="canvas-wrap">
+          <canvas id="pass-canvas" width="1080" height="1920"></canvas>
+        </div>
+      </div>
+
+      <div class="controls-pane">
+        <div class="control-block">
+          <h3><span>01</span> Photo</h3>
+          <div class="mode-toggle" id="mode-toggle">
+            <button type="button" data-mode="solo" class="active">🎯 Solo</button>
+            <button type="button" data-mode="squad">🔥 Squad</button>
+          </div>
+
+          <div id="solo-upload" class="upload-zone">
+            <input type="file" id="solo-file" accept="image/*">
+            <div id="solo-empty">
+              <div class="upload-icon">⊡</div>
+              <div class="upload-label">Tap or drop a photo</div>
+              <div class="upload-sub">JPG · PNG · WEBP</div>
+            </div>
+            <div id="solo-filled" style="display:none;">
+              <img id="solo-thumb" class="upload-thumb" alt="">
+              <div class="upload-meta">
+                <div class="ok">✓ Photo loaded</div>
+                <div class="upload-actions">
+                  <button type="button" id="solo-change">Change</button>
+                  <button type="button" id="solo-remove">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="zoom-row" id="zoom-row" style="display:none;">
+            <label for="zoom-range">ZOOM</label>
+            <input type="range" id="zoom-range" min="1" max="1.8" step="0.01" value="1">
+          </div>
+
+          <div id="squad-upload" class="squad-slots" style="display:none;"></div>
+        </div>
+
+        <div class="control-block">
+          <h3><span>02</span> Builder details</h3>
+          <div class="field">
+            <div class="field-label"><span id="name-field-label">Passenger name</span><span id="name-count">0 / 24</span></div>
+            <input type="text" id="name-input" maxlength="24" placeholder="e.g. Priya Sharma">
+          </div>
+          <div class="field" id="teammates-field" style="display:none;">
+            <div class="field-label"><span>Teammates (comma-separated, up to 4)</span></div>
+            <input type="text" id="teammates-input" placeholder="e.g. Priya, Arjun, Zoe, Kabir">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Boarding from</span></div>
+            <select id="city-select"></select>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Tech stack</span></div>
+            <select id="stack-select"></select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-download" id="download-btn">⬇ Download PNG</button>
+          <button type="button" class="btn-share" id="share-btn">𝕏 Share to X</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="marquee" aria-hidden="true" style="border-radius:14px;">
+    <div class="marquee-track">GOA, INDIA ✦ 28–31 OCT 2026 ✦ 247 SEATS ✦ #FrameInGoa ✦ LESS NOISE. MORE SIGNAL. ✦ GOA, INDIA ✦ 28–31 OCT 2026 ✦ 247 SEATS ✦ #FrameInGoa ✦ LESS NOISE. MORE SIGNAL. ✦</div>
+  </div>
+  <div class="footer-row">
+    <a class="btn-ghost" href="#studio">Make a frame</a>
+    <span class="footer-tag">less noise · more signal</span>
+    <a class="ext" href="https://hhgoa.com" target="_blank" rel="noopener">hhgoa.com</a>
+    <a class="btn-ghost" href="https://hacker-house-goa-2026.devfolio.co/" target="_blank" rel="noopener">Apply</a>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- data ---------------- */
+  var CITIES = [
+    {code:'BOM', name:'Mumbai'},
+    {code:'DEL', name:'Delhi'},
+    {code:'BLR', name:'Bengaluru'},
+    {code:'MAA', name:'Chennai'},
+    {code:'HYD', name:'Hyderabad'},
+    {code:'PNQ', name:'Pune'},
+    {code:'CCU', name:'Kolkata'},
+    {code:'AMD', name:'Ahmedabad'},
+    {code:'JAI', name:'Jaipur'},
+    {code:'INTL', name:'International'}
+  ];
+
+  var STACKS = [
+    {value:'fullstack', label:'Full-Stack', tag:'#FULLSTACK', builderClass:'SIGNAL ARCHITECT'},
+    {value:'ai-ml', label:'AI / ML', tag:'#AI/ML', builderClass:'MODEL WHISPERER'},
+    {value:'backend', label:'Backend', tag:'#BACKEND', builderClass:'SERVER SHAMAN'},
+    {value:'frontend', label:'Frontend', tag:'#FRONTEND', builderClass:'PIXEL PILOT'},
+    {value:'devops', label:'DevOps / Infra', tag:'#DEVOPS', builderClass:'UPTIME GUARDIAN'},
+    {value:'design', label:'Product Design', tag:'#DESIGN', builderClass:'TASTE ENGINEER'},
+    {value:'mobile', label:'Mobile', tag:'#MOBILE', builderClass:'THUMB WHISPERER'},
+    {value:'web3', label:'Web3 / Crypto', tag:'#WEB3', builderClass:'CHAIN WRANGLER'},
+    {value:'founder', label:'Founder / PM', tag:'#FOUNDER', builderClass:'CHAOS PILOT'},
+    {value:'other', label:'Wildcard', tag:'#WILDCARD', builderClass:'WILDCARD BUILDER'}
+  ];
+
+  var SHOWCASE = [
+    {name:'Priya Sharma', from:'BOM', tag:'#FULLSTACK', hue:150},
+    {name:'Arjun Mehta', from:'DEL', tag:'#AI/ML', hue:28},
+    {name:'Sara Okonkwo', from:'BLR', tag:'#BACKEND', hue:200},
+    {name:'Ravi Krishnan', from:'MAA', tag:'#DEVOPS', hue:340},
+    {name:'Zoe Chen', from:'HYD', tag:'#DESIGN', hue:270},
+    {name:'Kabir Malik', from:'PNQ', tag:'#MOBILE', hue:45}
+  ];
+
+  /* ---------------- state ---------------- */
+  var state = {
+    mode: 'solo',
+    name: '',
+    teammates: '',
+    city: 'BOM',
+    stack: 'fullstack',
+    zoom: 1,
+    photos: [null, null, null, null] // {img}
+  };
+
+  /* ---------------- helpers ---------------- */
+  function $(id){ return document.getElementById(id); }
+
+  function showToast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  function hashStr(s){
+    var h = 0;
+    for (var i=0; i<s.length; i++){
+      h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
+    }
+    return Math.abs(h);
+  }
+
+  function mulberry32(seed){
+    return function(){
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function computeSeat(seedStr){
+    var h = hashStr(seedStr || 'hhgoa');
+    var seat = (h % 247) + 1;
+    var gate = String.fromCharCode(65 + (h % 6));
+    return { seat: seat, gate: gate };
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r){
+    var rad = (typeof r === 'number') ? {tl:r,tr:r,br:r,bl:r} : r;
+    ctx.beginPath();
+    ctx.moveTo(x + rad.tl, y);
+    ctx.lineTo(x + w - rad.tr, y);
+    ctx.arcTo(x + w, y, x + w, y + rad.tr, rad.tr);
+    ctx.lineTo(x + w, y + h - rad.br);
+    ctx.arcTo(x + w, y + h, x + w - rad.br, y + h, rad.br);
+    ctx.lineTo(x + rad.bl, y + h);
+    ctx.arcTo(x, y + h, x, y + h - rad.bl, rad.bl);
+    ctx.lineTo(x, y + rad.tl);
+    ctx.arcTo(x, y, x + rad.tl, y, rad.tl);
+    ctx.closePath();
+  }
+
+  function dashedLine(ctx, x1, y1, x2, y2, color, width, dash){
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = width || 3;
+    ctx.setLineDash(dash || [10,10]);
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function fitFontSize(ctx, text, maxWidth, maxSize, minSize, weight, family){
+    var size = maxSize;
+    while (size > minSize){
+      ctx.font = weight + ' ' + size + 'px ' + family;
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  function drawCoverImage(ctx, img, cx, cy, r, extraScale){
+    extraScale = extraScale || 1;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.closePath(); ctx.clip();
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    var base = Math.max((r*2)/iw, (r*2)/ih) * extraScale;
+    var dw = iw*base, dh = ih*base;
+    ctx.drawImage(img, cx - dw/2, cy - dh/2, dw, dh);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+    ctx.lineWidth = 8; ctx.strokeStyle = '#C99A3D'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r+13, 0, Math.PI*2);
+    ctx.setLineDash([3,10]); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(11,31,20,0.35)'; ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function drawEmptyCircle(ctx, cx, cy, r, label){
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(11,31,20,0.05)'; ctx.fill();
+    ctx.setLineDash([14,10]); ctx.lineWidth = 5; ctx.strokeStyle = '#C99A3D'; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(11,31,20,0.32)';
+    ctx.font = '600 24px "Space Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, cx, cy+8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawBarcode(ctx, x, y, w, h, seed){
+    var rnd = mulberry32(seed);
+    var cx = x;
+    ctx.save();
+    ctx.fillStyle = 'rgba(11,31,20,0.82)';
+    while (cx < x + w - 4){
+      var bw = 2 + rnd()*5;
+      if (rnd() > 0.32){
+        var bh = h * (0.55 + rnd()*0.45);
+        ctx.fillRect(cx, y + (h-bh), bw, bh);
+      }
+      cx += bw + 3 + rnd()*4;
+    }
+    ctx.restore();
+  }
+
+  function drawStamp(ctx, cx, cy){
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-14 * Math.PI/180);
+    ctx.beginPath(); ctx.arc(0,0,92,0,Math.PI*2);
+    ctx.setLineDash([7,7]); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(181,72,43,0.85)'; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(181,72,43,0.9)';
+    ctx.textAlign = 'center';
+    ctx.font = '800 21px "Space Mono", monospace';
+    ctx.fillText('VERIFIED', 0, -6);
+    ctx.fillText('BUILDER', 0, 20);
+    ctx.font = '700 15px "Space Mono", monospace';
+    ctx.fillText('✦ HH GOA ✦', 0, 48);
+    ctx.restore();
+  }
+
+  function drawSignalDots(ctx, x, y, w, h, seed){
+    var rnd = mulberry32(seed);
+    ctx.save();
+    ctx.fillStyle = 'rgba(5,104,57,0.10)';
+    var step = 34;
+    for (var gy = y; gy < y+h; gy += step){
+      for (var gx = x; gx < x+w; gx += step){
+        if (rnd() > 0.55){
+          var rr = 1.4 + rnd()*1.6;
+          ctx.beginPath(); ctx.arc(gx, gy, rr, 0, Math.PI*2); ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function squadLayout(n, centerX, topY){
+    if (n <= 1) return [{x:centerX, y:topY+260, r:260}];
+    if (n === 2) return [{x:centerX-225, y:topY+215, r:215}, {x:centerX+225, y:topY+215, r:215}];
+    if (n === 3) return [
+      {x:centerX, y:topY+190, r:190},
+      {x:centerX-210, y:topY+190+320, r:190},
+      {x:centerX+210, y:topY+190+320, r:190}
+    ];
+    return [
+      {x:centerX-195, y:topY+190, r:180},
+      {x:centerX+195, y:topY+190, r:180},
+      {x:centerX-195, y:topY+190+320, r:180},
+      {x:centerX+195, y:topY+190+320, r:180}
+    ];
+  }
+
+  /* ---------------- main draw ---------------- */
+  function stackByValue(v){
+    for (var i=0;i<STACKS.length;i++) if (STACKS[i].value===v) return STACKS[i];
+    return STACKS[0];
+  }
+  function cityByCode(c){
+    for (var i=0;i<CITIES.length;i++) if (CITIES[i].code===c) return CITIES[i];
+    return CITIES[0];
+  }
+
+  function drawPass(){
+    var canvas = $('pass-canvas');
+    var ctx = canvas.getContext('2d');
+    var W = 1080, H = 1920;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0,0,W,H);
+
+    var pad = 28;
+    var cardX = pad, cardY = pad, cardW = W - pad*2, cardH = H - pad*2;
+
+    roundRectPath(ctx, cardX, cardY, cardW, cardH, 42);
+    ctx.fillStyle = '#F3EFE4'; ctx.fill();
+
+    ctx.save();
+    roundRectPath(ctx, cardX, cardY, cardW, cardH, 42);
+    ctx.clip();
+
+    drawSignalDots(ctx, cardX, cardY, cardW, cardH, hashStr('signal'+state.name+state.stack));
+
+    var headerH = 218;
+    roundRectPath(ctx, cardX, cardY, cardW, headerH, {tl:42,tr:42,br:0,bl:0});
+    ctx.fillStyle = '#056839'; ctx.fill();
+
+    ctx.fillStyle = '#F3EFE4';
+    ctx.font = '800 32px "Space Grotesk", sans-serif';
+    ctx.fillText('HH / GOA · 2026', cardX+46, cardY+82);
+    ctx.font = '600 19px "Space Mono", monospace';
+    ctx.globalAlpha = 0.85;
+    ctx.fillText('BUILDER BOARDING PASS', cardX+46, cardY+120);
+    ctx.globalAlpha = 1;
+
+    ctx.textAlign = 'right';
+    ctx.font = '700 27px "Space Mono", monospace';
+    ctx.fillText('✈ GOI', cardX+cardW-46, cardY+90);
+    ctx.font = '500 16px "Space Mono", monospace';
+    ctx.globalAlpha = 0.85;
+    ctx.fillText('28–31 OCT', cardX+cardW-46, cardY+120);
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'left';
+
+    dashedLine(ctx, cardX+20, cardY+headerH, cardX+cardW-20, cardY+headerH, 'rgba(11,31,20,0.35)', 3, [14,10]);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(cardX, cardY+headerH, 26, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cardX+cardW, cardY+headerH, 26, 0, Math.PI*2); ctx.fill();
+
+    var photoTop = cardY + headerH + 60;
+    var centerX = cardX + cardW/2;
+    var photoBottom;
+
+    if (state.mode === 'solo'){
+      var r = 260;
+      var cy = photoTop + r;
+      if (state.photos[0]){
+        drawCoverImage(ctx, state.photos[0].img, centerX, cy, r, state.zoom);
+      } else {
+        drawEmptyCircle(ctx, centerX, cy, r, 'YOUR PHOTO');
+      }
+      photoBottom = cy + r;
+      drawStamp(ctx, cardX+cardW-140, cy+r-70);
+    } else {
+      var filled = state.photos.filter(function(p){ return !!p; });
+      var n = Math.max(1, filled.length);
+      var layout = squadLayout(n, centerX, photoTop);
+      var maxBottom = photoTop;
+      for (var i=0;i<layout.length;i++){
+        var slot = layout[i];
+        var p = filled[i];
+        if (p){
+          drawCoverImage(ctx, p.img, slot.x, slot.y, slot.r, 1);
+        } else {
+          drawEmptyCircle(ctx, slot.x, slot.y, slot.r, 'PHOTO ' + (i+1));
+        }
+        maxBottom = Math.max(maxBottom, slot.y + slot.r);
+      }
+      photoBottom = maxBottom;
+      drawStamp(ctx, cardX+cardW-140, photoTop+40);
+    }
+
+    var nameY = photoBottom + 92;
+    var rawName = (state.name || '').trim();
+    var displayName = (rawName || (state.mode==='squad' ? 'YOUR SQUAD' : 'YOUR NAME')).toUpperCase();
+    var fsize = fitFontSize(ctx, displayName, cardW-140, 62, 32, 800, '"Space Grotesk", sans-serif');
+    ctx.font = '800 ' + fsize + 'px "Space Grotesk", sans-serif';
+    ctx.fillStyle = '#0B1F14';
+    ctx.textAlign = 'center';
+    ctx.fillText(displayName, centerX, nameY);
+    ctx.textAlign = 'left';
+
+    var subY = nameY + 58;
+    if (state.mode === 'squad'){
+      var names = state.teammates.split(',').map(function(s){return s.trim();}).filter(Boolean).slice(0,4);
+      if (!names.length){
+        names = state.photos.map(function(p,i){ return p ? ('BUILDER ' + (i+1)) : null; }).filter(Boolean);
+      }
+      if (!names.length) names = ['BUILDER 1'];
+      ctx.font = '600 23px "Space Mono", monospace';
+      ctx.fillStyle = 'rgba(11,31,20,0.62)';
+      ctx.textAlign = 'center';
+      ctx.fillText(names.join('  ·  ').toUpperCase(), centerX, subY);
+      ctx.textAlign = 'left';
+      subY += 48;
+    }
+
+    var cityObj = cityByCode(state.city);
+    ctx.font = '700 33px "Space Mono", monospace';
+    ctx.fillStyle = '#0B1F14';
+    ctx.textAlign = 'center';
+    ctx.fillText('FROM ' + cityObj.code + '   ✈   TO GOI', centerX, subY + 18);
+    ctx.textAlign = 'left';
+
+    var afterRowY = subY + 66;
+    dashedLine(ctx, cardX+40, afterRowY+26, cardX+cardW-40, afterRowY+26, 'rgba(11,31,20,0.25)', 3, [10,8]);
+
+    var stackObj = stackByValue(state.stack);
+    var pillY = afterRowY + 96;
+    var tagText = state.mode === 'squad'
+      ? ('#SQUADOF' + Math.max(1, state.photos.filter(Boolean).length))
+      : stackObj.tag;
+    ctx.font = '700 26px "Space Mono", monospace';
+    var tw = ctx.measureText(tagText).width;
+    roundRectPath(ctx, centerX - tw/2 - 28, pillY - 40, tw + 56, 58, 29);
+    ctx.fillStyle = '#056839'; ctx.fill();
+    ctx.fillStyle = '#F3EFE4';
+    ctx.textAlign = 'center';
+    ctx.fillText(tagText, centerX, pillY);
+    ctx.textAlign = 'left';
+
+    var seatInfo = computeSeat(rawName + state.stack + state.city + state.mode);
+    var infoY = pillY + 68;
+    ctx.font = '500 23px "Space Mono", monospace';
+    ctx.fillStyle = 'rgba(11,31,20,0.68)';
+    ctx.textAlign = 'center';
+    ctx.fillText('SEAT ' + seatInfo.seat + '   ·   GATE ' + seatInfo.gate + '   ·   CLASS: ' + stackObj.builderClass, centerX, infoY);
+    ctx.textAlign = 'left';
+
+    var bcY = infoY + 76;
+    drawBarcode(ctx, cardX+70, bcY, cardW-140, 96, hashStr(rawName+state.stack+state.city));
+
+    var bottomY = bcY + 158;
+    dashedLine(ctx, cardX+40, bottomY-28, cardX+cardW-40, bottomY-28, 'rgba(11,31,20,0.25)', 3, [10,8]);
+    ctx.font = '600 21px "Space Mono", monospace';
+    ctx.fillStyle = 'rgba(11,31,20,0.6)';
+    ctx.fillText('GOA, INDIA · 28–31 OCT 2026', cardX+50, bottomY+30);
+    ctx.textAlign = 'right';
+    ctx.fillText('#FrameInGoa', cardX+cardW-50, bottomY+30);
+    ctx.textAlign = 'left';
+
+    ctx.font = 'italic 400 18px "Space Mono", monospace';
+    ctx.fillStyle = 'rgba(11,31,20,0.35)';
+    ctx.textAlign = 'center';
+    ctx.fillText('2:47 PM STUDIO — LESS NOISE, MORE SIGNAL', centerX, bottomY+78);
+    ctx.textAlign = 'left';
+
+    ctx.restore();
+
+    roundRectPath(ctx, cardX, cardY, cardW, cardH, 42);
+    ctx.strokeStyle = 'rgba(11,31,20,0.12)';
+    ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  /* ---------------- UI wiring ---------------- */
+  function buildSelect(el, list, valueKey, labelFn, selected){
+    el.innerHTML = '';
+    list.forEach(function(item){
+      var opt = document.createElement('option');
+      opt.value = item[valueKey];
+      opt.textContent = labelFn(item);
+      if (item[valueKey] === selected) opt.selected = true;
+      el.appendChild(opt);
+    });
+  }
+
+  function readFileToImage(file, cb){
+    if (!file) return;
+    if (!/^image\//.test(file.type)){
+      showToast("That doesn't look like an image — try JPG, PNG or WebP.");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(e){
+      var img = new Image();
+      img.onload = function(){ cb(img); };
+      img.onerror = function(){ showToast("Couldn't read that photo — try a different file."); };
+      img.src = e.target.result;
+    };
+    reader.onerror = function(){ showToast("Couldn't read that photo — try a different file."); };
+    reader.readAsDataURL(file);
+  }
+
+  function setupSolo(){
+    var zone = $('solo-upload');
+    var input = $('solo-file');
+    var empty = $('solo-empty');
+    var filled = $('solo-filled');
+    var thumb = $('solo-thumb');
+    var zoomRow = $('zoom-row');
+    var zoomRange = $('zoom-range');
+
+    function refresh(){
+      var p = state.photos[0];
+      if (p){
+        zone.classList.add('has-photo');
+        empty.style.display = 'none';
+        filled.style.display = 'flex';
+        thumb.src = p.img.src;
+        zoomRow.style.display = 'flex';
+      } else {
+        zone.classList.remove('has-photo');
+        empty.style.display = 'block';
+        filled.style.display = 'none';
+        zoomRow.style.display = 'none';
+      }
+    }
+
+    zone.addEventListener('click', function(e){
+      if (e.target.closest('#solo-change') || e.target.closest('#solo-remove')) return;
+      if (!state.photos[0]) input.click();
+    });
+    $('solo-change').addEventListener('click', function(e){ e.stopPropagation(); input.click(); });
+    $('solo-remove').addEventListener('click', function(e){
+      e.stopPropagation();
+      state.photos[0] = null; state.zoom = 1; zoomRange.value = 1;
+      refresh(); drawPass();
+    });
+    input.addEventListener('change', function(){
+      var f = input.files && input.files[0];
+      readFileToImage(f, function(img){
+        state.photos[0] = { img: img };
+        state.zoom = 1; zoomRange.value = 1;
+        refresh(); drawPass();
+      });
+      input.value = '';
+    });
+
+    ['dragover'].forEach(function(evt){
+      zone.addEventListener(evt, function(e){ e.preventDefault(); zone.classList.add('drag'); });
+    });
+    ['dragleave','drop'].forEach(function(evt){
+      zone.addEventListener(evt, function(e){ e.preventDefault(); zone.classList.remove('drag'); });
+    });
+    zone.addEventListener('drop', function(e){
+      var f = e.dataTransfer.files && e.dataTransfer.files[0];
+      readFileToImage(f, function(img){
+        state.photos[0] = { img: img };
+        refresh(); drawPass();
+      });
+    });
+
+    zoomRange.addEventListener('input', function(){
+      state.zoom = parseFloat(zoomRange.value);
+      drawPass();
+    });
+
+    refresh();
+  }
+
+  function setupSquad(){
+    var wrap = $('squad-upload');
+    wrap.innerHTML = '';
+    for (var i=0; i<4; i++){
+      (function(idx){
+        var slot = document.createElement('div');
+        slot.className = 'squad-slot';
+        slot.innerHTML =
+          '<button type="button" class="sq-remove" aria-label="Remove">×</button>' +
+          '<div class="sq-avatar">+</div>' +
+          '<div class="sq-label">Teammate ' + (idx+1) + '</div>' +
+          '<input type="file" accept="image/*">';
+        wrap.appendChild(slot);
+
+        var input = slot.querySelector('input');
+        var avatar = slot.querySelector('.sq-avatar');
+        var removeBtn = slot.querySelector('.sq-remove');
+
+        function refresh(){
+          var p = state.photos[idx];
+          if (p){
+            slot.classList.add('filled');
+            avatar.innerHTML = '';
+            avatar.style.backgroundImage = 'url(' + p.img.src + ')';
+            avatar.style.backgroundSize = 'cover';
+            avatar.style.backgroundPosition = 'center';
+          } else {
+            slot.classList.remove('filled');
+            avatar.style.backgroundImage = '';
+            avatar.innerHTML = '+';
+          }
+        }
+
+        slot.addEventListener('click', function(e){
+          if (e.target === removeBtn) return;
+          input.click();
+        });
+        removeBtn.addEventListener('click', function(e){
+          e.stopPropagation();
+          state.photos[idx] = null;
+          refresh(); drawPass();
+        });
+        input.addEventListener('change', function(){
+          var f = input.files && input.files[0];
+          readFileToImage(f, function(img){
+            state.photos[idx] = { img: img };
+            refresh(); drawPass();
+          });
+          input.value = '';
+        });
+
+        refresh();
+      })(i);
+    }
+  }
+
+  function setupModeToggle(){
+    var btns = document.querySelectorAll('#mode-toggle button');
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        state.mode = btn.getAttribute('data-mode');
+        $('solo-upload').style.display = state.mode === 'solo' ? 'block' : 'none';
+        $('zoom-row').style.display = (state.mode === 'solo' && state.photos[0]) ? 'flex' : 'none';
+        $('squad-upload').style.display = state.mode === 'squad' ? 'grid' : 'none';
+        $('teammates-field').style.display = state.mode === 'squad' ? 'block' : 'none';
+        $('name-field-label').textContent = state.mode === 'squad' ? 'Squad name' : 'Passenger name';
+        drawPass();
+      });
+    });
+  }
+
+  function setupFields(){
+    var nameInput = $('name-input');
+    var nameCount = $('name-count');
+    nameInput.addEventListener('input', function(){
+      state.name = nameInput.value;
+      nameCount.textContent = nameInput.value.length + ' / ' + nameInput.maxLength;
+      drawPass();
+    });
+
+    $('teammates-input').addEventListener('input', function(e){
+      state.teammates = e.target.value;
+      drawPass();
+    });
+
+    var citySelect = $('city-select');
+    buildSelect(citySelect, CITIES, 'code', function(c){ return c.code + ' — ' + c.name; }, state.city);
+    citySelect.addEventListener('change', function(){ state.city = citySelect.value; drawPass(); });
+
+    var stackSelect = $('stack-select');
+    buildSelect(stackSelect, STACKS, 'value', function(s){ return s.label; }, state.stack);
+    stackSelect.addEventListener('change', function(){ state.stack = stackSelect.value; drawPass(); });
+  }
+
+  function slugify(s){
+    return (s || 'builder').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'') || 'builder';
+  }
+
+  function setupActions(){
+    $('download-btn').addEventListener('click', function(){
+      var hasPhoto = state.photos.some(function(p){ return !!p; });
+      if (!hasPhoto){
+        showToast('Add a photo first ✦');
+        return;
+      }
+      var canvas = $('pass-canvas');
+      canvas.toBlob(function(blob){
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'hhgoa-2026-pass-' + slugify(state.name) + '.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        showToast('Downloaded ✓');
+      }, 'image/png');
+    });
+
+    $('share-btn').addEventListener('click', function(){
+      var hasPhoto = state.photos.some(function(p){ return !!p; });
+      if (!hasPhoto){
+        showToast('Add a photo first ✦');
+        return;
+      }
+      var canvas = $('pass-canvas');
+      canvas.toBlob(function(blob){
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'hhgoa-2026-pass-' + slugify(state.name) + '.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+
+        var text = 'I just generated my Hacker House Goa 2026 boarding pass ✈️ 247 seats. 4 days on the Arabian Sea. 28–31 Oct. Make yours:';
+        var shareUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) +
+          '&hashtags=' + encodeURIComponent('FrameInGoa,HHGoa26') +
+          '&url=' + encodeURIComponent(location.href.split('#')[0]);
+        window.open(shareUrl, '_blank', 'noopener');
+        showToast('Pass downloaded — attach it to your post ✓');
+      }, 'image/png');
+    });
+  }
+
+  /* ---------------- showcase ---------------- */
+  function initials(name){
+    return name.split(' ').map(function(p){return p[0];}).join('').slice(0,2).toUpperCase();
+  }
+
+  function buildShowcase(){
+    var track = $('showcase-track');
+    SHOWCASE.forEach(function(item){
+      var card = document.createElement('div');
+      card.className = 'mini-pass';
+      card.innerHTML =
+        '<div class="mini-pass-head"><span>HH/GOA·26</span><span>✈ GOI</span></div>' +
+        '<div class="mini-avatar" style="background:linear-gradient(135deg, hsl(' + item.hue + ' 55% 30%), hsl(' + (item.hue+30) + ' 60% 20%));">' + initials(item.name) + '</div>' +
+        '<div class="mini-name">' + item.name + '</div>' +
+        '<div class="mini-route"><span>FROM ' + item.from + '</span><span>TO GOI</span></div>' +
+        '<div class="mini-tag">' + item.tag + '</div>';
+      track.appendChild(card);
+    });
+  }
+
+  /* ---------------- init ---------------- */
+  function init(){
+    buildShowcase();
+    setupModeToggle();
+    setupSolo();
+    setupSquad();
+    setupFields();
+    setupActions();
+
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(drawPass);
+    }
+    drawPass();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
